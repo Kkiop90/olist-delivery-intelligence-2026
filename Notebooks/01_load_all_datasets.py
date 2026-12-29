@@ -3,9 +3,7 @@ from pathlib import Path as path
 BASE_DIR = path(__file__).resolve().parent.parent
 
 # Locate raw data
-DATA_PATH = BASE_DIR / "data" / "raw"
-
-datapath = path("data/raw")
+DATA_PATH = BASE_DIR / "Data" / "raw"
 
 
 files =["olist_customers_dataset.csv",
@@ -20,8 +18,8 @@ files =["olist_customers_dataset.csv",
         ]
 data = {}
 for filename in files:
-    data[filename]= pd.read_csv(datapath/filename)
-    print("n/"+"="*50)# making partiction between datasets
+    data[filename] = pd.read_csv(DATA_PATH / filename)
+    print("\n" + "=" * 50)
     print(f"\ndataset:{filename}")
     print("shape:",data[filename].shape)
     print("columns:",data[filename].columns.tolist())

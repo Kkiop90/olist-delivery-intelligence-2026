@@ -5,7 +5,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Locate raw data
-DATA_PATH = BASE_DIR / "data" / "raw"
+DATA_PATH = BASE_DIR / "Data" / "raw"
 
 # Load orders dataset
 orders = pd.read_csv(DATA_PATH / "olist_orders_dataset.csv")
@@ -137,3 +137,9 @@ order_counts = data["order_id"].value_counts()
 print(order_counts[order_counts == 1])
 #dupicate ordere count
 print(len(order_counts[order_counts >1]))
+PROCESSED_PATH = BASE_DIR / "Data" / "processed"
+PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
+output_file = PROCESSED_PATH / "orders_analysis.csv"
+
+orders.to_csv(output_file, index=False)
+print("Final dataset saved successfully:", output_file)

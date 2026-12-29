@@ -1,7 +1,9 @@
 import pandas as pd
-from pathlib import Path as path    
-datapath = path("data/raw")
-customer = pd.read_csv(datapath/"olist_customers_dataset.csv")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "Data" / "raw"
+customer = pd.read_csv(DATA_PATH / "olist_customers_dataset.csv")
 
 print("Total number of customers:")
 print(len(customer))
@@ -33,3 +35,9 @@ print("Repeat customer rate:", round(repeat_customer_rate, 2), "%")
 
 print("\nTop 10 repeat customers:")
 print(repeat_customers.head(10))
+PROCESSED_PATH = BASE_DIR / "Data" / "processed"
+PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
+output_file = PROCESSED_PATH / "customer_analysis.csv"
+
+customer.to_csv(output_file, index=False)
+print("Final dataset saved successfully:", output_file)

@@ -5,7 +5,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Locate the raw data folder
-DATA_PATH = BASE_DIR / "data" / "raw"
+DATA_PATH = BASE_DIR / "Data" / "raw"
 
 # Load orders dataset
 orders = pd.read_csv(DATA_PATH / "olist_orders_dataset.csv")
@@ -103,7 +103,7 @@ final_data = final_data[
      "average_rating", "review_count"]
 ]
 print(final_data)
-PROCESSED_PATH = BASE_DIR / "data" / "processed"
+PROCESSED_PATH = BASE_DIR / "Data" / "processed"
 PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
 output_file = PROCESSED_PATH / "delivery_satisfaction_analysis.csv"
 
